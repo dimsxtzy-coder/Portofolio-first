@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sidebar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="menu-toggle" onclick="toggleSidebar(this)">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<nav class="sidebar hide">
+  <div id="logo">Andimas</div>
+
+  <ul class="nav-links">
+    <li><a href="sertifikat.html" onclick="closeSidebar()">Penghargaan</a></li>
+    <li><a href="profilq.html" onclick="closeSidebar()">Profil</a></li>
+    <li><a href="kontaksaya.html" onclick="closeSidebar()">Kontak</a></li>
+  </ul>
+</nav>
+
+<section class="content full">
+  <div class="welcome">
+    <h1 class="welcome-title">Selamat Datang 👋</h1>
+    <p class="welcome-subtitle">
+      Ini adalah halaman profil saya.  
+      Silakan jelajahi menu untuk melihat penghargaan, profil, dan kontak.
+    </p>
+  </div>
+</section>
+
+<script>
+const sidebar = document.querySelector('.sidebar');
+const content = document.querySelector('.content');
+
+function toggleSidebar(btn){
+  btn.classList.toggle('active');
+  sidebar.classList.toggle('hide');
+  content.classList.toggle('full');
+}
+
+function closeSidebar(){
+  sidebar.classList.add('hide');
+  content.classList.add('full');
+  document.querySelector('.menu-toggle').classList.remove('active');
+}
+</script>
+</body>
+</html>

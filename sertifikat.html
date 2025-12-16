@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeri Sertifikat | Andimas</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1d2671, #c33764);
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #fff;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 2.5rem;
+    }
+
+    p.subtitle {
+      text-align: center;
+      margin-bottom: 40px;
+      opacity: 0.85;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card-content h3 {
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+
+    .card-content span {
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 999;
+    }
+
+    .modal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 12px;
+      box-shadow: 0 0 30px rgba(255,255,255,0.2);
+      animation: zoom 0.3s ease;
+    }
+
+    @keyframes zoom {
+      from { transform: scale(0.8); }
+      to { transform: scale(1); }
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <h1>Galeri Sertifikat</h1>
+  <p class="subtitle">Kumpulan sertifikat & prestasi terbaik</p>
+  <button class="btn-back" onclick="goBack()">← Kembali</button>
+
+
+  <section class="gallery">
+    <div class="card" onclick="openModal(this)">
+      <img src="https://is3.cloudhost.id/disk4pps-wk/jurnalku/certificates/certificate_1759200304_68db44308d391.jpg" alt="Sertifikat 1">
+      <div class="card-content">
+        <h3>Sertifikat Code.org</h3>
+        <span>2025</span>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal(this)">
+      <img src="sertif1kat.jpg" alt="Sertifikat 2">
+      <div class="card-content">
+        <h3>Sertifikat JavaScript</h3>
+        <span>2025</span>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal(this)">
+      <img src="sertif2kat.jpg" alt="Sertifikat 3">
+      <div class="card-content">
+        <h3>Sertifikat UI/UX Design</h3>
+        <span>2025</span>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal(this)">
+      <img src="sertif3kat.jpg" alt="Sertifikat 4">
+      <div class="card-content">
+        <h3>Sertifikat IT Support</h3>
+        <span>2025</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal" id="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img id="modalImg" src="" alt="Preview Sertifikat">
+  </div>
+
+  <footer>
+    © 2025 Andimas | Galeri Sertifikat
+  </footer>
+  <style>
+.btn-back {
+  display: inline-block;
+  margin: 0 auto 30px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-back:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+</style>
+
+  <script>
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+
+    function openModal(card) {
+      const img = card.querySelector('img');
+      modalImg.src = img.src;
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+    }
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+     function goBack() {
+    window.history.back();
+  }
+  </script>
+
+</body>
+</html>
